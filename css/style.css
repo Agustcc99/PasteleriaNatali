@@ -1,0 +1,480 @@
+/* =========================================================
+   NATÁLI COSITAS DULCES — STYLE.CSS (ordenado + premium)
+   Rosa + Dorado / Compacto / Responsive
+   ========================================================= */
+
+/* -------------------------
+   1) TEMA (variables)
+-------------------------- */
+:root{
+    --bg: #fff7f8;
+    --surface: #ffffff;
+    --text: #241b1f;
+    --muted: #5b4a50;
+    --border: #f1e6ea;
+  
+    --accent: #e86a8e;     /* rosa */
+    --accent-2: #ffd1dc;   /* rosa suave */
+    --gold: #c9a227;       /* dorado */
+    --gold-soft: #f6e7b1;  /* dorado suave */
+    --dark: #1a1a1a;
+  
+    --radius: 18px;
+    --shadow: 0 12px 30px rgba(36, 27, 31, 0.10);
+    --shadow-soft: 0 10px 26px rgba(36, 27, 31, 0.06);
+  }
+  
+  /* -------------------------
+     2) RESET / BASE
+  -------------------------- */
+  *{ box-sizing: border-box; margin: 0; padding: 0; }
+  
+  html{ scroll-behavior: smooth; }
+  
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    line-height: 1.5;
+  }
+  
+  img{ max-width: 100%; display: block; }
+  a{ text-decoration: none; color: inherit; }
+  ul{ list-style: none; }
+  
+  .container{
+    width: min(1100px, 92%);
+    margin: 0 auto;
+  }
+  
+  /* -------------------------
+     3) HEADER + NAV (más estético)
+  -------------------------- */
+  .header{
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  
+    background:
+      radial-gradient(700px 120px at 20% 0%, rgba(232,106,142,0.18), transparent 60%),
+      radial-gradient(600px 140px at 80% 0%, rgba(201,162,39,0.16), transparent 60%),
+      rgba(255,255,255,0.86);
+  
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(201, 162, 39, 0.20);
+  }
+  
+  .header-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+  }
+  
+  .brand{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  
+  .brand-logo{
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 1px solid rgba(201, 162, 39, 0.25);
+    box-shadow: var(--shadow-soft);
+    background: #fff;
+  }
+  
+  .brand-title{
+    font-size: 16px;
+    letter-spacing: 0.2px;
+  }
+  
+  .nav ul{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  
+  /* Hover más llamativo */
+  .nav a{
+    font-size: 14px;
+    padding: 9px 12px;
+    border-radius: 999px;
+  
+    color: var(--muted);
+    border: 1px solid transparent;
+    background: rgba(255,255,255,0.55);
+  
+    transition: transform .2s ease, background .2s ease, border-color .2s ease, box-shadow .2s ease;
+  }
+  
+  .nav a:hover{
+    transform: translateY(-2px);
+  
+    background: linear-gradient(90deg, rgba(232,106,142,0.16), rgba(201,162,39,0.16));
+    border-color: rgba(201, 162, 39, 0.35);
+    box-shadow: var(--shadow-soft);
+  
+    color: var(--text);
+  }
+  
+  /* opcional: marca el link activo cuando llegás por ancla */
+  .nav a:focus{
+    outline: none;
+    border-color: rgba(232,106,142,0.55);
+    box-shadow: 0 0 0 4px rgba(232,106,142,0.18);
+  }
+  
+  /* -------------------------
+     4) BOTONES (mismo tamaño y formato)
+  -------------------------- */
+  .btn,
+  button,
+  .btn-whatsapp{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  
+    padding: 11px 16px;
+    border-radius: 14px;
+    font-weight: 800;
+    font-size: 14px;
+  
+    min-width: 140px; /* asegura mismo tamaño visual */
+    line-height: 1;
+  
+    box-shadow: var(--shadow-soft);
+    transition: transform .2s ease, box-shadow .2s ease, opacity .2s ease;
+  }
+  
+  .btn:hover,
+  button:hover{
+    transform: translateY(-2px);
+    box-shadow: var(--shadow);
+  }
+  
+  .btn{
+    background: var(--accent);
+    color: #fff;
+  }
+  
+  /* Segundo botón con el MISMO formato pero dorado */
+  .btn-gold{
+    background: linear-gradient(180deg, #f8edc5, var(--gold-soft));
+    color: #3b2e10;
+    border: 1px solid rgba(201, 162, 39, 0.45);
+  }
+  
+  .btn-gold:hover{ opacity: 0.98; }
+  
+  .btn-whatsapp{
+    margin-top: 12px;
+    background: #1f7a3a;
+    color: #fff;
+    text-align: center;
+  }
+  
+  .btn-whatsapp:hover{ opacity: 0.95; }
+  
+  /* -------------------------
+     5) HERO (2 columnas + badge + dorado/rosa)
+  -------------------------- */
+  .hero{
+    padding: 44px 0;
+    border-bottom: 1px solid var(--border);
+  
+    background:
+      radial-gradient(800px 200px at 10% 20%, rgba(201, 162, 39, 0.18), transparent 60%),
+      radial-gradient(600px 240px at 70% 10%, rgba(232, 106, 142, 0.22), transparent 60%),
+      linear-gradient(180deg, #ffffff, var(--bg));
+  }
+  
+  .hero-inner{
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    align-items: center;
+    gap: 20px;
+  }
+  
+  .badge{
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 900;
+    letter-spacing: 0.3px;
+    padding: 7px 10px;
+    border-radius: 999px;
+  
+    background: linear-gradient(90deg, rgba(232,106,142,0.18), rgba(201,162,39,0.18));
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    color: #3b2e10;
+  }
+  
+  .hero-text h2{
+    font-size: 34px;
+    line-height: 1.1;
+    max-width: 26ch;
+    margin-top: 10px;
+  }
+  
+  .hero-text p{
+    margin-top: 10px;
+    color: var(--muted);
+    max-width: 58ch;
+    font-size: 15px;
+  }
+  
+  .hero-actions{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+  
+  .hero-media{
+    position: relative;
+  }
+  
+  .hero-media img{
+    width: 100%;
+    height: 340px;
+    object-fit: cover;
+    border-radius: 22px;
+  
+    border: 1px solid rgba(201, 162, 39, 0.35);
+    box-shadow: var(--shadow);
+  }
+  
+  .hero-media::after{
+    content: "";
+    position: absolute;
+    inset: -18px;
+    border-radius: 28px;
+  
+    background:
+      radial-gradient(circle at 30% 30%, rgba(201,162,39,0.20), transparent 55%),
+      radial-gradient(circle at 70% 50%, rgba(232,106,142,0.20), transparent 55%);
+  
+    z-index: -1;
+  }
+  
+  /* -------------------------
+     6) SECCIONES (compactas)
+  -------------------------- */
+  .servicios,
+  .galeria,
+  .sobre-mi,
+  .contacto{
+    padding: 36px 0;
+  }
+  
+  .servicios h2,
+  .galeria h2,
+  .sobre-mi h2,
+  .contacto h2{
+    font-size: 18px;
+    margin-bottom: 14px;
+  
+    position: relative;
+    display: inline-block;
+  }
+  
+  .servicios h2::after,
+  .galeria h2::after,
+  .sobre-mi h2::after,
+  .contacto h2::after{
+    content: "";
+    display: block;
+    height: 3px;
+    width: 56px;
+    margin-top: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--gold));
+    opacity: 0.9;
+  }
+  
+  /* -------------------------
+     7) SERVICIOS
+  -------------------------- */
+  .servicios-grid{
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  
+  .servicio{
+    background: var(--surface);
+    border: 1px solid rgba(201, 162, 39, 0.18);
+    border-radius: var(--radius);
+    padding: 16px;
+  
+    box-shadow: var(--shadow-soft);
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  
+  .servicio:hover{
+    transform: translateY(-3px);
+    box-shadow: var(--shadow);
+    border-color: rgba(201, 162, 39, 0.35);
+  }
+  
+  .servicio h3{
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+  
+  .servicio p{
+    color: var(--muted);
+    font-size: 14px;
+  }
+  
+  /* -------------------------
+     8) GALERÍA
+  -------------------------- */
+  .galeria-grid{
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(6, 1fr);
+  }
+  
+  .galeria-grid img{
+    border-radius: 16px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+  
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-soft);
+    transition: transform .25s ease, box-shadow .25s ease;
+  }
+  
+  .galeria-grid img:hover{
+    transform: scale(1.03);
+    box-shadow: var(--shadow);
+  }
+  
+  /* -------------------------
+     9) SOBRE MÍ
+  -------------------------- */
+  .sobre-mi p{
+    max-width: 70ch;
+    color: var(--muted);
+  }
+  
+  /* -------------------------
+     10) CONTACTO (centrado)
+  -------------------------- */
+  .contacto{
+    background: linear-gradient(180deg, #ffe3ea, #ffd3df);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  
+  .contacto .container{
+    display: grid;
+    justify-items: center;
+  }
+  
+  .contacto h2{
+    text-align: center;
+  }
+  
+  .contacto form{
+    width: 100%;
+    max-width: 520px;
+  
+    display: grid;
+    gap: 10px;
+  
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+  
+  input, textarea{
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  
+  textarea{
+    min-height: 120px;
+    resize: vertical;
+  }
+  
+  input:focus, textarea:focus{
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(232, 106, 142, 0.18);
+  }
+  
+  button{
+    border: none;
+    cursor: pointer;
+    background: var(--dark);
+    color: #fff;
+  }
+  
+  .contacto .btn-whatsapp{
+    justify-self: center;
+  }
+  
+  /* -------------------------
+     11) FOOTER
+  -------------------------- */
+  .footer{
+    padding: 18px 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: #6b5a60;
+    font-size: 14px;
+    background: #fff;
+  }
+  
+  /* -------------------------
+     12) ANIMACIÓN SUAVE (sin JS)
+  -------------------------- */
+  @media (prefers-reduced-motion: no-preference){
+    .hero h2, .hero p, .hero .hero-actions{
+      animation: fadeUp .6s ease both;
+    }
+    .hero p{ animation-delay: .08s; }
+    .hero .hero-actions{ animation-delay: .14s; }
+  
+    @keyframes fadeUp{
+      from{ opacity: 0; transform: translateY(10px); }
+      to{ opacity: 1; transform: translateY(0); }
+    }
+  }
+  
+  /* -------------------------
+     13) RESPONSIVE
+  -------------------------- */
+  @media (max-width: 980px){
+    .galeria-grid{ grid-template-columns: repeat(3, 1fr); }
+  }
+  
+  @media (max-width: 860px){
+    .header-inner{
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .hero-inner{ grid-template-columns: 1fr; }
+    .hero-text h2{ font-size: 30px; }
+    .hero-media img{ height: 260px; }
+  
+    .servicios-grid{ grid-template-columns: 1fr; }
+    .galeria-grid{ grid-template-columns: repeat(2, 1fr); }
+  }
+  
+  @media (max-width: 420px){
+    .galeria-grid{ grid-template-columns: 1fr; }
+  }
+  
